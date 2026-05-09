@@ -192,6 +192,10 @@ public class CallChainBuilder {
      * @return 实现类全限定名
      */
     private String resolveImplClass(String declClass, String methodName, List<String> paramTypes) {
+        if ("<init>".equals(methodName) || "<clinit>".equals(methodName)) {
+            return declClass;
+        }
+
         ClassNode cn = inheritanceGraph.getClassNode(declClass);
         if (cn == null) {
             return declClass;
