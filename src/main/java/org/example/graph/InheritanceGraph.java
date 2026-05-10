@@ -1,15 +1,15 @@
 package org.example.graph;
 
-import org.example.util.TypeUtils;
-import org.objectweb.asm.tree.ClassNode;
-import org.objectweb.asm.tree.MethodNode;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import org.example.util.TypeUtils;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodNode;
 
 /**
  * 继承关系图谱，记录所有类的继承和实现关系
@@ -23,7 +23,7 @@ public class InheritanceGraph {
     /** 接口/父类全限定名 -> 所有已知子类/实现类的全限定名列表 */
     private final Map<String, List<String>> subClassMap = new HashMap<>();
 
-    /** 已加载的所有类名集合 */
+    /** 已加载的所有全限定类名集合 */
     private final Set<String> allClassNames = new HashSet<>();
 
     /** 类全限定名 -> ClassNode 的映射，用于查找方法体 */
@@ -31,6 +31,7 @@ public class InheritanceGraph {
 
     /**
      * 构建继承关系图谱
+     * 
      * @param classNodes 所有解析出的 ClassNode 列表
      */
     public void build(List<ClassNode> classNodes) {
@@ -58,6 +59,7 @@ public class InheritanceGraph {
 
     /**
      * 查询类的直接父类
+     * 
      * @param className 全限定类名
      * @return 父类全限定名，如果没有则返回 null
      */
@@ -67,6 +69,7 @@ public class InheritanceGraph {
 
     /**
      * 查询接口/父类的所有已知子类/实现类
+     * 
      * @param className 接口或父类的全限定名
      * @return 子类/实现类列表
      */
@@ -76,7 +79,8 @@ public class InheritanceGraph {
 
     /**
      * 判断某个类是否是另一个类的子类或实现
-     * @param child 子类名
+     * 
+     * @param child  子类名
      * @param parent 父类/接口名
      * @return true 如果 child 继承/实现了 parent
      */
@@ -112,7 +116,7 @@ public class InheritanceGraph {
      * 在多态场景下推断方法的真实实现类（implClass）
      * 策略：遍历 owner 的所有子类/实现类，找到唯一拥有同名同参数方法的子类
      *
-     * @param declClass 声明类/接口的全限定名
+     * @param declClass  声明类/接口的全限定名
      * @param methodName 方法名
      * @param paramTypes 方法参数类型列表
      * @return 推断出的实现类全限定名，如果无法推断则返回 declClass
@@ -139,7 +143,8 @@ public class InheritanceGraph {
 
     /**
      * 判断指定类中是否存在指定签名的方法
-     * @param className 类全限定名
+     * 
+     * @param className  类全限定名
      * @param methodName 方法名
      * @param paramTypes 参数类型列表
      * @return true 如果该类中存在此方法
@@ -162,6 +167,7 @@ public class InheritanceGraph {
 
     /**
      * 根据类全限定名获取 ClassNode
+     * 
      * @param className 类全限定名
      * @return ClassNode，如果未找到则返回 null
      */
@@ -171,6 +177,7 @@ public class InheritanceGraph {
 
     /**
      * 判断是否为已知类
+     * 
      * @param className 类全限定名
      * @return true 如果该类在图谱中
      */

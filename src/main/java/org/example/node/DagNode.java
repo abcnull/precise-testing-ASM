@@ -55,7 +55,7 @@ public class DagNode {
      *
      * @param child 子节点
      */
-    public void addChild(DagNode child) {
+    public void addChildAndParent(DagNode child) {
         this.children.add(child);
         child.parents.add(this);
     }
